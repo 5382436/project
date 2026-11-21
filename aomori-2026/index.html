@@ -408,6 +408,108 @@
   }
   .fee-backup strong { color: var(--warn); }
 
+
+  .checklist-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+  }
+  .checklist-meter {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checklist-bar {
+    flex: 1 1 auto;
+    height: 8px;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .checklist-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .2s ease;
+  }
+  .checklist-count { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+  .checklist-reset {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: .82rem;
+    color: var(--muted);
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .checklist-reset:hover, .checklist-reset:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .check-group {
+    margin: 0 0 18px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--line);
+  }
+  .check-group:first-of-type { border-top: 0; padding-top: 0; }
+  .check-group h3 {
+    margin: 12px 0 6px;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .check-sub {
+    font-size: .82rem;
+    font-weight: 650;
+    color: var(--muted);
+    margin: 10px 0 2px;
+  }
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-list li { margin: 0; }
+  .check-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 8px;
+    margin: 0 -8px;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+  }
+  .check-list label:hover { background: #faf8f5; }
+  .check-list label:focus-within { background: var(--accent-soft); }
+  .check-list input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+  }
+  .check-list .check-text { flex: 1 1 auto; }
+  .check-list label:has(input:checked) { color: var(--muted); }
+  .check-list label:has(input:checked) .check-text {
+    text-decoration: line-through;
+    text-decoration-color: #c5bbb0;
+  }
+  .check-note {
+    display: block;
+    font-size: .82rem;
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    margin-top: 2px;
+  }
+
   @media (min-width: 640px) {
     .hero img { height: 340px; }
     .lodge { grid-template-columns: 160px 1fr; }
@@ -451,6 +553,7 @@
     <a href="#fees">門票與交通</a>
     <a href="#tips">實用提醒</a>
     <a href="#pack">天氣與打包</a>
+    <a href="#checklist">出發清單</a>
     <a href="#credits">圖片來源</a>
   </nav>
 
@@ -624,6 +727,147 @@
       <div class="pack-item"><div class="k">保暖防風外套</div><div class="v">層次穿搭，山頂與溪谷風大</div></div>
       <div class="pack-item"><div class="k">手套、毛帽、圍巾</div><div class="v">戶外停留時間長時很有感</div></div>
       <div class="pack-item"><div class="k">輕食備援</div><div class="v">溪流日與趕車日可帶飯糰或能量棒</div></div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>出發清單</h2>
+    <p class="cap">依 7 天 6 夜、約 0–12°C、多雨或雨夾雪的行程整理。勾選紀錄只存在這台裝置的瀏覽器，不會上傳。</p>
+    <div class="checklist-toolbar">
+      <div class="checklist-meter">
+        <div class="checklist-bar" aria-hidden="true"><span id="checkBarFill"></span></div>
+        <span class="checklist-count" id="checkCount">0 / 0 已勾選</span>
+      </div>
+      <button type="button" class="checklist-reset" id="checkReset">清除勾選</button>
+    </div>
+
+    <div class="check-group">
+      <h3>一、證件和預訂</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="docs-passport"><span class="check-text">護照（效期須超過 11/28）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-tickets"><span class="check-text">機票：去程 11/22 BR122 09:55 桃園出發，回程 11/28 BR121 15:30 青森出發</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-hotels"><span class="check-text">訂房確認：露櫻酒店青森站前店（11/22）、星野奧入瀨（11/23–24，含早晚餐）、大和ROYNET（11/25–27）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-vjw"><span class="check-text">Visit Japan Web 入境 QR code（先截圖）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-insurance"><span class="check-text">旅遊保險</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-dinner"><span class="check-text">如需三味線座位，出發前先預訂 津輕じょっぱり漁屋酒場（11/26 晚上）</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>二、錢和網路</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="money-cash"><span class="check-text">日幣現金<span class="check-note">巴士、市場與小店常常只收現金</span></span></label></li>
+        <li><label><input type="checkbox" data-check="money-card"><span class="check-text">信用卡，以及加值好的 Suica 或 PASMO</span></label></li>
+        <li><label><input type="checkbox" data-check="money-sim"><span class="check-text">網卡、eSIM 或 Wi-Fi 分享器</span></label></li>
+        <li><label><input type="checkbox" data-check="money-power"><span class="check-text">行動電源與充電線（行動電源只能放手提行李）</span></label></li>
+        <li><label><input type="checkbox" data-check="money-plug"><span class="check-text">日本插頭與台灣相同，通常不必帶轉接頭</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>三、衣服</h3>
+      <p class="cap">採洋蔥式穿法：室內暖氣強，室外又冷又濕。數量為每人建議。</p>
+      <div class="check-sub">外層</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-coat"><span class="check-text">防水羽絨外套或連帽外套 ×1（穿上飛機即可，不必另外收）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-shell"><span class="check-text">防風防水薄外套 ×1（回暖或室內走動時穿）</span></label></li>
+      </ul>
+      <div class="check-sub">中層</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-mid"><span class="check-text">毛衣、刷毛或薄羽絨背心 ×2～3（可輪流穿）</span></label></li>
+      </ul>
+      <div class="check-sub">內層</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-heat-top"><span class="check-text">發熱衣 ×4（可洗或輪流穿）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-shirts"><span class="check-text">長袖上衣或襯衫 ×3～4</span></label></li>
+      </ul>
+      <div class="check-sub">下身</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-pants"><span class="check-text">長褲 ×3（至少一件防潑水；牛仔褲濕了不易乾）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-heat-bottom"><span class="check-text">發熱褲或內搭褲 ×2（八甲田那天務必穿）</span></label></li>
+      </ul>
+      <div class="check-sub">鞋襪</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-boots"><span class="check-text">防水防滑短靴或健行鞋 ×1（穿上飛機）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-spare-shoes"><span class="check-text">備用好走鞋 ×1（鞋子濕了可換）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-socks"><span class="check-text">厚襪或羊毛襪 ×5～6（雪地很容易弄濕）</span></label></li>
+      </ul>
+      <div class="check-sub">配件</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-accessories"><span class="check-text">毛帽、手套（最好能滑手機）、圍巾或脖圍</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-sunglasses"><span class="check-text">墨鏡（雪地反光很刺眼，八甲田當天特別需要）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-pjs"><span class="check-text">睡衣、內衣褲 ×7（星野奧入瀨有提供浴衣，可少帶一套睡衣）</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>四、防雨防雪</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="rain-umbrella"><span class="check-text">摺疊傘 ×1</span></label></li>
+        <li><label><input type="checkbox" data-check="rain-warmers"><span class="check-text">暖暖包<span class="check-note">一天約 2～3 個，當地超商也買得到</span></span></label></li>
+        <li><label><input type="checkbox" data-check="rain-bags"><span class="check-text">裝濕鞋、濕衣服的塑膠袋</span></label></li>
+        <li><label><input type="checkbox" data-check="rain-spikes"><span class="check-text">鞋底防滑釘（當地超商或藥妝店也買得到）</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>五、日常用品</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="daily-meds"><span class="check-text">常備藥：感冒藥、腸胃藥、止痛藥，以及個人用藥</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-personal"><span class="check-text">個人醫療用品／避孕用品<span class="check-note">依保存方式收納，避免放在過熱處；放入手提行李即可</span></span></label></li>
+        <li><label><input type="checkbox" data-check="daily-bottle"><span class="check-text">水壺或保溫瓶（過安檢前要倒空）<span class="check-note">飯店與車站可裝水，冬天裝熱茶也方便</span></span></label></li>
+        <li><label><input type="checkbox" data-check="daily-lotion"><span class="check-text">乳液、護唇膏、護手霜（東北天氣偏乾）</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-toiletries"><span class="check-text">牙刷與保養品（日本許多飯店不提供牙刷）</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-camera"><span class="check-text">相機與記憶卡</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>六、每天出門前</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="out-ropeway"><span class="check-text">11/26 早上出發前，先看八甲田纜車官網；若停駛改走八戶備案<span class="check-note"><a href="https://www.hakkoda-ropeway.jp/" target="_blank" rel="noopener">前往八甲田纜車官網</a></span></span></label></li>
+        <li><label><input type="checkbox" data-check="out-transit"><span class="check-text">每天出門前確認 JR 與巴士是否因風雪停駛</span></label></li>
+        <li><label><input type="checkbox" data-check="out-airport"><span class="check-text">11/28 回程班機在下午，早上預留緩衝時間前往機場</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>七、出門前的居家檢查</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="home-heater"><span class="check-text">關掉熱水器電源</span></label></li>
+        <li><label><input type="checkbox" data-check="home-induction"><span class="check-text">關掉電磁爐電源，或拔掉插頭</span></label></li>
+        <li><label><input type="checkbox" data-check="home-gas"><span class="check-text">關好瓦斯總開關（若家裡有）</span></label></li>
+        <li><label><input type="checkbox" data-check="home-unplug"><span class="check-text">拔掉不用的電器插頭（電視、電腦、充電器等）</span></label></li>
+        <li><label><input type="checkbox" data-check="home-lights"><span class="check-text">確認冷氣、除濕機、電燈都已關閉</span></label></li>
+        <li><label><input type="checkbox" data-check="home-fridge"><span class="check-text">清掉冰箱裡容易壞的食物、倒垃圾</span></label></li>
+        <li><label><input type="checkbox" data-check="home-lock"><span class="check-text">門窗上鎖，水龍頭關緊</span></label></li>
+      </ul>
+      <div class="check-sub">寵物照顧</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="pet-feeder"><span class="check-text">自動餵食器：飼料裝滿，定時與份量設好，並確認電池或電源</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-feeder-test"><span class="check-text">試餵一次，確認會出飼料</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-fountain"><span class="check-text">飲水機加水，並確認濾芯</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-cam"><span class="check-text">監視器通電並連上 Wi-Fi，用手機確認看得到畫面</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-angle"><span class="check-text">調整監視器角度，拍得到飼料碗與水碗</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-4g"><span class="check-text">出發前用手機行動網路試看一次畫面</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-litter"><span class="check-text">貓砂清乾淨，並多準備一盆備用</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-key"><span class="check-text">若有人幫忙照看，預先留下備用鑰匙</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>八、睡眠用呼吸器</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="sleep-carry"><span class="check-text">主機、面罩、管路、電源線與變壓器全部放手提行李，不要托運</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-airline"><span class="check-text">醫療器材通常不計入手提行李件數，出發前向航空公司確認規定</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-letter"><span class="check-text">攜帶醫師診斷書或處方證明（建議英文），安檢時可能會詢問</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-security"><span class="check-text">安檢時主機可能需單獨過 X 光；先把水箱的水倒乾</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-voltage"><span class="check-text">確認變壓器標示 100–240V<span class="check-note">日本為 100V，插頭與台灣相同，一般可直接使用</span></span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-extension"><span class="check-text">帶一條延長線<span class="check-note">日本飯店床邊常沒有插座；山區飯店也可向櫃台借用</span></span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-water"><span class="check-text">加濕器用水可到當地藥妝店或超商購買精製水（蒸餾水）</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-spares"><span class="check-text">備用濾網與面罩墊片</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-case"><span class="check-text">收納包或防撞包，保護主機</span></label></li>
+      </ul>
     </div>
   </section>
 
@@ -1176,6 +1420,51 @@ document.addEventListener("keydown", e => {
 
 renderCredits();
 render("1122");
+
+(function initChecklist() {
+  const KEY = "aomori-2026-checklist";
+  const root = document.getElementById("checklist");
+  if (!root) return;
+  const boxes = Array.from(root.querySelectorAll('input[type="checkbox"][data-check]'));
+  const fill = document.getElementById("checkBarFill");
+  const countEl = document.getElementById("checkCount");
+  const reset = document.getElementById("checkReset");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }
+  catch (e) { saved = {}; }
+  boxes.forEach(box => {
+    if (saved[box.dataset.check]) box.checked = true;
+    box.addEventListener("change", persist);
+  });
+  function persist() {
+    const state = {};
+    boxes.forEach(b => { if (b.checked) state[b.dataset.check] = true; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) {}
+    updateProgress();
+  }
+  function updateProgress() {
+    const total = boxes.length;
+    const done = boxes.filter(b => b.checked).length;
+    if (fill) fill.style.width = (total ? (done / total * 100) : 0) + "%";
+    if (countEl) {
+      countEl.textContent = done + " / " + total + " 已勾選";
+      countEl.setAttribute("aria-live", "polite");
+    }
+  }
+  root.querySelectorAll("label a").forEach(a => {
+    a.addEventListener("click", ev => ev.stopPropagation());
+  });
+  if (reset) {
+    reset.addEventListener("click", () => {
+      if (!confirm("確定要清除所有勾選？")) return;
+      boxes.forEach(b => { b.checked = false; });
+      persist();
+    });
+  }
+  updateProgress();
+})();
+
 </script>
 </body>
 </html>
