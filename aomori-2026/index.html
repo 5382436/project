@@ -351,6 +351,16 @@
   }
 
   .day-extra { margin-top: 8px; }
+  .day-notes {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    color: var(--muted);
+    font-size: .88rem;
+    background: #f7f3ee;
+    border-radius: 8px;
+  }
+  .day-notes p { margin: 0 0 6px; }
+  .day-notes p:last-child { margin-bottom: 0; }
   .backup {
     margin-top: 18px;
     padding: 14px 14px 16px;
@@ -623,23 +633,26 @@
 
   <section id="meals">
     <h2>餐食安排</h2>
-    <p class="cap">餐廳尚未全部訂位；標「建議訂位」的請出發前處理。</p>
+    <p class="cap">餐廳尚未全部訂位；標「建議訂位」的請出發前處理，標「待確認」的尚未定案。</p>
     <div style="overflow-x:auto">
       <table class="meals">
         <thead><tr><th>日期</th><th>午餐</th><th>晚餐</th></tr></thead>
         <tbody>
-          <tr><td>11/22</td><td>機上</td><td>お食事処おさない（扇貝貝焼味噌定食，約 18:00）</td></tr>
+          <tr><td>11/22</td><td>機上</td><td>お食事処おさない（扇貝貝焼味噌定食，約 18:00；待確認）</td></tr>
           <tr><td>11/23</td><td>丸青食堂（アウガ B1F，海鮮丼／定食）</td><td>星野飯店（方案含晚餐）</td></tr>
           <tr><td>11/24</td><td>石ヶ戸休憩所（蕎麥麵／烏龍麵）</td><td>星野飯店（方案含晚餐）</td></tr>
           <tr><td>11/25</td><td>古川市場 のっけ丼</td><td>UGUISU（大和ROYNET 1F，日式／壽司，建議訂位）</td></tr>
-          <tr><td>11/26</td><td>サイゼリヤ ＆LOVINA（求快）</td><td>津軽じょっぱり漁屋酒場（三味線約 19:00，建議訂位）</td></tr>
+          <tr><td>11/26</td><td>サイゼリヤ ＆LOVINA（求快；待確認）</td><td>津軽じょっぱり漁屋酒場（三味線約 19:00，建議訂位；待確認）</td></tr>
           <tr><td>11/27</td><td>菊富士本店（建議訂位）</td><td>青森港 海の食堂 大福丸（海鮮，三味線約 19:45，建議訂位）</td></tr>
-          <tr><td>11/28</td><td>Galetteria Da Sasino（A-FACTORY 2F；休則改 OCEAN'S DINER）</td><td>機上／回台</td></tr>
+          <tr><td>11/28</td><td>Galetteria Da Sasino（A-FACTORY 2F；休則改 OCEAN'S DINER；待確認）</td><td>機上／回台</td></tr>
         </tbody>
       </table>
     </div>
     <p style="margin:12px 0 0;color:var(--muted);font-size:.9rem">
       11/23 為日本勤勞感謝日，店家可能較忙；11/26 主行程下午較寬鬆，午餐後可回飯店休息或在車站周邊散步。若改走八戶備案，午餐改在八食中心、晚餐改在みろく横丁（當天不再去サイゼリヤ與じょっぱり）。
+    </p>
+    <p style="margin:8px 0 0;color:var(--muted);font-size:.9rem">
+      備註：11/22 晚餐おさない、11/26 午餐サイゼリヤ與晚餐じょっぱり、11/28 午餐 Galetteria Da Sasino 標「待確認」，尚未定案。11/26 じょっぱり與 11/27 大福丸同為海鮮＋三味線，11/26 晚餐可再改其他類型。11/22 おさない與 11/23 午餐丸青食堂都有貝燒味噌／海鮮，兩餐較接近。
     </p>
   </section>
 
@@ -1179,7 +1192,7 @@ const daySteps = {
     { t: "15:20 機場巴士", d: "約 15:55 到青森車站　大人 ¥980" },
     { t: "16:00 飯店 Check-in", d: "露櫻酒店 青森站前店" },
     { t: "17:00 睡魔之家 WA・RASSE", d: "大人 ¥620；最晚入場約 17:30", spots: ["warasse"] },
-    { t: "約 18:00 晚餐", d: "お食事処おさない（扇貝料理）" }
+    { t: "約 18:00 晚餐", d: "お食事処おさない（扇貝料理；待確認）" }
   ],
   "1123": [
     { t: "早餐：喫茶マロン", d: "約 9:00；人潮多、僅收現金" },
@@ -1216,9 +1229,9 @@ const daySteps = {
     { t: "08:10 はっこうだ號", d: "青森駅→纜車站前 ¥1,290；需網預約＋預約料 ¥300／席（JRバス東北）" },
     { t: "09:10 抵達・纜車", d: "往復大人 ¥2,500；強風可能停駛", spots: ["ropeway"] },
     { t: "11:08 回青森", d: "纜車站前→青森駅 ¥1,290；約 12:03 抵站（回程免預約）" },
-    { t: "午餐：サイゼリヤ", d: "＆LOVINA 店；下午不必趕車，可慢慢吃" },
+    { t: "午餐：サイゼリヤ", d: "＆LOVINA 店；下午不必趕車，可慢慢吃；待確認" },
     { t: "回飯店休息或站前散步", d: "下午可回大和 ROYNET 休息，或在青森車站、＆LOVINA 一帶走走，不必另排付費景點" },
-    { t: "晚餐：津軽じょっぱり漁屋酒場", d: "三味線約 19:00，建議訂位" }
+    { t: "晚餐：津軽じょっぱり漁屋酒場", d: "三味線約 19:00，建議訂位；待確認" }
   ],
   "1127": [
     { t: "09:04 特急往弘前", d: "特急つがる自由席合計 ¥1,240（運費 ¥720＋特急 ¥520）；約 09:40 抵達" },
@@ -1235,7 +1248,7 @@ const daySteps = {
   "1128": [
     { t: "飯店早餐後退房", d: "12:00 退房，時間可再跟飯店確認" },
     { t: "善知鳥神社", d: "約 9:00，參拜免費", spots: ["utou"] },
-    { t: "午餐：Galetteria Da Sasino", d: "A-FACTORY 2F，約 11:00；若休業改同館 OCEAN'S DINER", spots: ["afactory"] },
+    { t: "午餐：Galetteria Da Sasino", d: "A-FACTORY 2F，約 11:00；若休業改同館 OCEAN'S DINER；待確認", spots: ["afactory"] },
     { t: "12:40 機場巴士", d: "約 13:15 到青森機場　大人 ¥980" },
     { t: "15:30 起飛 BR121", d: "長榮航空，青森 → 台北（桃園）" },
     { t: "19:00 抵達桃園", d: "晚餐在機上或回台後" }
@@ -1246,6 +1259,21 @@ const dayPhotos = {"1122": [{"src": "img/day-1122-nebuta.jpg", "alt": "睡魔之
 
 const order = ["1122","1123","1124","1125","1126","1127","1128"];
 const labels = { "1122":"11/22","1123":"11/23","1124":"11/24","1125":"11/25","1126":"11/26","1127":"11/27","1128":"11/28" };
+
+const dayNotes = {
+  "1122": [
+    "晚餐おさない為待確認。與隔日午餐丸青食堂都有貝燒味噌／海鮮，兩餐較接近。"
+  ],
+  "1123": [
+    "午餐丸青食堂與前一晚おさない都有貝燒味噌／海鮮，兩餐較接近。"
+  ],
+  "1126": [
+    "午餐サイゼリヤ、晚餐じょっぱり均為待確認。じょっぱり與隔日大福丸同為海鮮＋三味線，當天晚餐可再改其他類型。"
+  ],
+  "1128": [
+    "午餐 Galetteria Da Sasino 為待確認。"
+  ]
+};
 
 const dayBackups = {
   "1126": {
@@ -1309,12 +1337,12 @@ function render(day) {
   const ol = document.getElementById("daySteps");
   ol.innerHTML = daySteps[day].map(s => stepItem(s)).join("");
   const extra = document.getElementById("dayExtra");
+  const notes = dayNotes[day] || [];
+  const notesHtml = notes.length
+    ? `<div class="day-notes">${notes.map(n => `<p>${esc(n)}</p>`).join("")}</div>`
+    : "";
   const bk = dayBackups[day];
-  if (bk) {
-    extra.innerHTML = renderBackup(bk);
-  } else {
-    extra.innerHTML = "";
-  }
+  extra.innerHTML = notesHtml + (bk ? renderBackup(bk) : "");
   document.querySelectorAll("#dayTabs button").forEach(b => {
     b.setAttribute("aria-selected", b.dataset.day === day ? "true" : "false");
   });
