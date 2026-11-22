@@ -629,11 +629,11 @@
         <thead><tr><th>日期</th><th>午餐</th><th>晚餐</th></tr></thead>
         <tbody>
           <tr><td>11/22</td><td>機上</td><td>お食事処おさない（扇貝貝焼味噌定食，約 18:00）</td></tr>
-          <tr><td>11/23</td><td>長尾中華そば 青森駅前店</td><td>星野飯店（方案含晚餐）</td></tr>
+          <tr><td>11/23</td><td>丸青食堂（アウガ B1F，海鮮丼／定食）</td><td>星野飯店（方案含晚餐）</td></tr>
           <tr><td>11/24</td><td>石ヶ戸休憩所（蕎麥麵／烏龍麵）</td><td>星野飯店（方案含晚餐）</td></tr>
-          <tr><td>11/25</td><td>古川市場 のっけ丼</td><td>鱒の介（建議訂位）</td></tr>
+          <tr><td>11/25</td><td>古川市場 のっけ丼</td><td>UGUISU（大和ROYNET 1F，日式／壽司，建議訂位）</td></tr>
           <tr><td>11/26</td><td>サイゼリヤ ＆LOVINA（求快）</td><td>津軽じょっぱり漁屋酒場（三味線約 19:00，建議訂位）</td></tr>
-          <tr><td>11/27</td><td>菊富士本店（建議訂位）</td><td>鮨処あすか 新町店（建議訂位）</td></tr>
+          <tr><td>11/27</td><td>菊富士本店（建議訂位）</td><td>青森港 海の食堂 大福丸（海鮮，三味線約 19:45，建議訂位）</td></tr>
           <tr><td>11/28</td><td>Galetteria Da Sasino（A-FACTORY 2F；休則改 OCEAN'S DINER）</td><td>機上／回台</td></tr>
         </tbody>
       </table>
@@ -749,7 +749,7 @@
         <li><label><input type="checkbox" data-check="docs-hotels"><span class="check-text">訂房確認：露櫻酒店青森站前店（11/22）、星野奧入瀨（11/23–24，含早晚餐）、大和ROYNET（11/25–27）</span></label></li>
         <li><label><input type="checkbox" data-check="docs-vjw"><span class="check-text">Visit Japan Web 入境 QR code（先截圖）</span></label></li>
         <li><label><input type="checkbox" data-check="docs-insurance"><span class="check-text">旅遊保險</span></label></li>
-        <li><label><input type="checkbox" data-check="docs-dinner"><span class="check-text">如需三味線座位，出發前先預訂 津輕じょっぱり漁屋酒場（11/26 晚上）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-dinner"><span class="check-text">出發前先預訂晚餐：UGUISU（11/25）、津輕じょっぱり漁屋酒場（11/26，如需三味線座位）、青森港 海の食堂 大福丸（11/27）</span></label></li>
       </ul>
     </div>
 
@@ -1185,7 +1185,7 @@ const daySteps = {
     { t: "早餐：喫茶マロン", d: "約 9:00；人潮多、僅收現金" },
     { t: "青森縣立美術館", d: "約 10:00–11:00　常設／コレクション大人 ¥700；ねぶたん號可達（單次 ¥300／一日券 ¥800）", spots: ["museum"] },
     { t: "三內丸山遺跡", d: "約 12:00　一般 ¥500，持當日美術館票半券 ¥400", spots: ["sannai"] },
-    { t: "回車站・午餐", d: "長尾中華そば 青森駅前店（煮干拉麵）" },
+    { t: "回車站・午餐", d: "丸青食堂（アウガ B1F 新鮮市場，海鮮丼／定食；約 7:00–16:00，不接受訂位）", href: "https://www.google.com/maps/search/?api=1&query=丸青食堂+青森市新町1-3-7+アウガ", linkLabel: "Google 地圖" },
     { t: "露櫻酒店拿行李", d: "約 14:00" },
     { t: "15:00 星野接送", d: "青森駅西口出發　住客有料大人 ¥3,500／趟（需提前預約）" },
     { t: "約 17:00 抵達星野", d: "星野リゾート 奥入瀬渓流ホテル" },
@@ -1208,7 +1208,7 @@ const daySteps = {
     { t: "A-FACTORY", d: "約 15:00，蘋果相關伴手禮（免費入場）", spots: ["afactory"] },
     { t: "ASPAM 觀光物產館", d: "約 16:00；館內免費，13F展望台另 ¥500（可選）", spots: ["aspam"] },
     { t: "市區逛逛", d: "約 17:00" },
-    { t: "晚餐：鱒の介", d: "津輕家常菜與海鮮，建議訂位" }
+    { t: "晚餐：UGUISU", d: "大和ROYNET 1F，日式料理／壽司／御ばんざい，建議訂位；晚餐 17:00–22:00", href: "https://www.google.com/maps/search/?api=1&query=UGUISU+ダイワロイネットホテル青森", linkLabel: "Google 地圖" }
   ],
   "1126": [
     { t: "出發前先看纜車營運", d: "當天早上出門前，先上八甲田纜車官網確認是否行駛。遇強風常會臨時停駛；若停駛，改走下方「備案：八戶一日遊」。", href: "https://www.hakkoda-ropeway.jp/", linkLabel: "八甲田纜車官網" },
@@ -1229,7 +1229,8 @@ const daySteps = {
     { t: "長勝寺・藤田記念庭園", d: "長勝寺外觀免費；藤田庭園開園至 11/23，當日庭園休（洋館通年・費用待確認）", spots: ["choshoji", "fujita"] },
     { t: "土手町逛街", d: "伴手禮", spots: ["dotemachi"] },
     { t: "17:00 万茶ン咖啡", d: "17:35 回弘前站" },
-    { t: "18:03 特急回青森", d: "自由席合計 ¥1,240；約 18:38 抵達；晚餐 鮨処あすか 新町店（建議訂位）" }
+    { t: "18:03 特急回青森", d: "自由席合計 ¥1,240；約 18:38 抵達" },
+    { t: "晚餐：青森港 海の食堂 大福丸", d: "海鮮食堂，青森駅步行約 3 分；三味線約 18:45／19:45（抵達後較趕第一場），建議訂位", href: "https://www.google.com/maps/search/?api=1&query=青森港+海の食堂+大福丸+青森市安方1-2-11", linkLabel: "Google 地圖" }
   ],
   "1128": [
     { t: "飯店早餐後退房", d: "12:00 退房，時間可再跟飯店確認" },
