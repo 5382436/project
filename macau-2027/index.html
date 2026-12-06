@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="description" content="2027 澳門四日行程總覽：航班、住宿、每日動線與餐食" />
+<title>2027 澳門之旅 1/8–1/11</title>
+<style>
+  :root {
+    --bg: #f7f3ee;
+    --card: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #5c6b73;
+    --accent: #8b3d32;
+    --accent-soft: #f3e3dc;
+    --warn: #8a5a16;
+    --warn-bg: #fff4e0;
+    --line: #e5ddd2;
+    --shadow: 0 10px 30px rgba(31,42,46,.08);
+    --radius: 16px;
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f3e8e2 0%, var(--bg) 220px);
+    line-height: 1.65;
+  }
+  body.modal-open { overflow: hidden; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px 64px; }
+  .hero {
+    position: relative;
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
+    margin: 0 -16px 24px;
+    box-shadow: var(--shadow);
+  }
+  .hero img { width: 100%; height: 280px; object-fit: cover; }
+  .hero .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,35,40,.15), rgba(15,35,40,.72));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px 20px 18px;
+    color: #fff;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: .02em; }
+  .hero p { margin: 0; opacity: .92; font-size: .95rem; }
+  .hero .credit, .credit {
+    font-size: .72rem; color: rgba(255,255,255,.85); margin-top: 8px;
+  }
+  .credit a { color: inherit; }
+  figure .credit, .photo-credit {
+    color: var(--muted); margin-top: 6px; font-size: .72rem;
+  }
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 28px;
+  }
+  nav.toc a {
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+    color: var(--ink);
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 8px;
+  }
+  section .cap { color: var(--muted); font-size: .88rem; margin: -6px 0 14px; }
+  .props { display: grid; gap: 10px; }
+  .prop {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .prop:last-child { border-bottom: 0; }
+  .prop .k { color: var(--muted); font-size: .85rem; }
+  .prop .v { font-weight: 560; }
+  .lodging { display: grid; gap: 14px; }
+  .lodge {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 10px;
+    background: #faf8f5;
+    border-radius: 12px;
+  }
+  .lodge img {
+    width: 110px; height: 90px; object-fit: cover; border-radius: 10px;
+  }
+  .lodge .when { font-size: .78rem; color: var(--muted); }
+  .lodge h3 { margin: 2px 0 4px; font-size: 1rem; }
+  .lodge .note { font-size: .88rem; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .day-tabs {
+    display: flex; gap: 6px; overflow-x: auto;
+    padding-bottom: 8px; margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-tabs button {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .day-tabs button[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .day-meta {
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .gallery figure { margin: 0; }
+  .gallery img {
+    width: 100%; height: 140px; object-fit: cover; border-radius: 12px;
+  }
+  .gallery figcaption {
+    font-size: .78rem; color: var(--muted); margin-top: 4px;
+  }
+  ol.steps {
+    margin: 0; padding: 0; list-style: none; counter-reset: step;
+  }
+  ol.steps li {
+    position: relative;
+    padding: 0 0 16px 40px;
+    border-left: 2px solid var(--accent-soft);
+    margin-left: 12px;
+  }
+  ol.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: -13px; top: 0;
+    width: 24px; height: 24px;
+    background: var(--accent); color: #fff;
+    border-radius: 50%;
+    font-size: .75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps .t { font-weight: 650; }
+  ol.steps .d { color: var(--muted); font-size: .9rem; }
+  .spot-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  button.spot-btn {
+    appearance: none;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 650;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  button.spot-btn:hover, button.spot-btn:focus-visible {
+    background: var(--accent);
+    color: #fff;
+    outline: none;
+  }
+  button.spot-btn::after {
+    content: " ›";
+    font-weight: 700;
+  }
+  table.meals {
+    width: 100%; border-collapse: collapse; font-size: .9rem;
+  }
+  table.meals th, table.meals td {
+    text-align: left; padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.meals th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .callout {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    color: #4a350c;
+  }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .tips { display: grid; gap: 10px; }
+  .tip {
+    padding: 10px 12px;
+    background: #faf8f5;
+    border-radius: 10px;
+  }
+  .tip h3 { margin: 0 0 4px; font-size: .95rem; }
+  .tip p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .pack { display: grid; gap: 8px; }
+  .pack-item {
+    display: grid; grid-template-columns: 120px 1fr; gap: 8px;
+    padding: 8px 0; border-bottom: 1px dashed var(--line);
+  }
+  .pack-item:last-child { border-bottom: 0; }
+  .pack-item .k { font-weight: 600; font-size: .9rem; }
+  .pack-item .v { color: var(--muted); font-size: .9rem; }
+  .credits ul { padding-left: 18px; margin: 0; font-size: .82rem; color: var(--muted); }
+  .credits li { margin-bottom: 6px; }
+  table.fees {
+    width: 100%; border-collapse: collapse; font-size: .86rem;
+  }
+  table.fees th, table.fees td {
+    text-align: left; padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.fees th { color: var(--muted); font-weight: 600; font-size: .78rem; white-space: nowrap; }
+  table.fees td.price { font-weight: 650; white-space: nowrap; }
+  .fee-total {
+    margin-top: 14px; padding: 12px 14px;
+    background: var(--accent-soft); border-radius: 10px;
+  }
+  .fee-total strong { color: var(--accent); }
+  .price-tag {
+    display: inline-block; margin-left: 4px;
+    color: var(--accent); font-weight: 650; font-size: .85em;
+  }
+  footer {
+    text-align: center; color: var(--muted); font-size: .8rem; margin-top: 8px;
+  }
+  .topbtn {
+    position: fixed; right: 16px; bottom: 16px;
+    background: var(--accent); color: #fff; border: 0;
+    border-radius: 999px; padding: 10px 14px;
+    font: inherit; font-size: .85rem; cursor: pointer;
+    box-shadow: var(--shadow); opacity: .92;
+    z-index: 20;
+  }
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15,35,40,.48);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .spot-modal {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    max-height: min(88vh, 720px);
+    transform: translateY(110%);
+    transition: transform .25s ease;
+    box-shadow: 0 -12px 40px rgba(31,42,46,.18);
+    display: flex;
+    flex-direction: column;
+    outline: none;
+  }
+  .spot-modal.open { transform: translateY(0); }
+  .spot-modal .handle {
+    width: 42px; height: 4px; border-radius: 999px;
+    background: var(--line); margin: 10px auto 4px;
+  }
+  .spot-modal .modal-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; padding: 4px 16px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .spot-modal h3 {
+    margin: 0; font-size: 1.12rem; color: var(--accent); line-height: 1.35;
+  }
+  .spot-modal .close-btn {
+    flex: 0 0 auto;
+    width: 36px; height: 36px;
+    border: 0; border-radius: 50%;
+    background: #f0ebe4; color: var(--ink);
+    font-size: 1.2rem; line-height: 1; cursor: pointer;
+  }
+  .spot-modal .modal-body {
+    overflow-y: auto; padding: 14px 16px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .spot-modal .modal-photo {
+    width: 100%; height: 200px; object-fit: cover;
+    border-radius: 12px; margin-bottom: 8px;
+    background: #eef3f1;
+  }
+  .spot-modal .no-photo {
+    height: 72px; display: flex; align-items: center; justify-content: center;
+    background: #f4f0ea; border-radius: 12px; color: var(--muted);
+    font-size: .88rem; margin-bottom: 10px;
+  }
+  .spot-modal .ticket {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: .88rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin: 6px 0 12px;
+  }
+  .spot-modal ul {
+    margin: 0; padding-left: 18px;
+  }
+  .spot-modal li { margin-bottom: 8px; }
+  .spot-modal .modal-credit {
+    margin-top: 12px; font-size: .75rem; color: var(--muted);
+  }
+
+  .day-extra { margin-top: 8px; }
+  .day-notes {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    color: var(--muted);
+    font-size: .88rem;
+    background: #f7f3ee;
+    border-radius: 8px;
+  }
+  .day-notes p { margin: 0 0 6px; }
+  .day-notes p:last-child { margin-bottom: 0; }
+  .backup {
+    margin-top: 18px;
+    padding: 14px 14px 16px;
+    background: var(--warn-bg);
+    border: 1px solid #ecd7a8;
+    border-radius: 12px;
+  }
+  .backup > h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--warn);
+  }
+  .backup .cap { margin: 0 0 12px; color: #4a350c; }
+  .backup .backup-flow {
+    margin: 0 0 10px;
+    font-size: .92rem;
+  }
+  ol.backup-steps {
+    margin: 0; padding: 0; list-style: none; counter-reset: bstep;
+  }
+  ol.backup-steps li {
+    position: relative;
+    padding: 0 0 14px 36px;
+    border-left: 2px solid #ecd7a8;
+    margin-left: 12px;
+  }
+  ol.backup-steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.backup-steps li::before {
+    counter-increment: bstep;
+    content: counter(bstep);
+    position: absolute; left: -12px; top: 0;
+    width: 22px; height: 22px;
+    background: var(--warn); color: #fff;
+    border-radius: 50%;
+    font-size: .72rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.backup-steps .t { font-weight: 650; color: #4a350c; }
+  ol.backup-steps .d { color: #5c4a28; font-size: .9rem; }
+  .backup .notes {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: rgba(255,255,255,.55);
+    border-radius: 8px;
+    font-size: .88rem;
+    color: #4a350c;
+  }
+  .backup .notes p { margin: 0 0 8px; }
+  .backup .notes p:last-child { margin-bottom: 0; }
+  .step-link { font-weight: 650; }
+  .fee-backup {
+    margin-top: 12px; padding: 12px 14px;
+    background: var(--warn-bg); border-radius: 10px;
+    color: #4a350c; font-size: .9rem;
+  }
+  .fee-backup strong { color: var(--warn); }
+
+
+  .checklist-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+  }
+  .checklist-meter {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checklist-bar {
+    flex: 1 1 auto;
+    height: 8px;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .checklist-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .2s ease;
+  }
+  .checklist-count { font-size: .88rem; color: var(--muted); white-space: nowrap; }
+  .checklist-reset {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: .82rem;
+    color: var(--muted);
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .checklist-reset:hover, .checklist-reset:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .check-group {
+    margin: 0 0 18px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--line);
+  }
+  .check-group:first-of-type { border-top: 0; padding-top: 0; }
+  .check-group h3 {
+    margin: 12px 0 6px;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .check-sub {
+    font-size: .82rem;
+    font-weight: 650;
+    color: var(--muted);
+    margin: 10px 0 2px;
+  }
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-list li { margin: 0; }
+  .check-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 8px;
+    margin: 0 -8px;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+  }
+  .check-list label:hover { background: #faf8f5; }
+  .check-list label:focus-within { background: var(--accent-soft); }
+  .check-list input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+  }
+  .check-list .check-text { flex: 1 1 auto; }
+  .check-list label:has(input:checked) { color: var(--muted); }
+  .check-list label:has(input:checked) .check-text {
+    text-decoration: line-through;
+    text-decoration-color: #c5bbb0;
+  }
+  .check-note {
+    display: block;
+    font-size: .82rem;
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    margin-top: 2px;
+  }
+
+  @media (min-width: 640px) {
+    .hero img { height: 340px; }
+    .lodge { grid-template-columns: 160px 1fr; }
+    .lodge img { width: 160px; height: 120px; }
+    .gallery img { height: 170px; }
+    .spot-modal {
+      left: 50%; right: auto; bottom: auto; top: 50%;
+      width: min(520px, calc(100vw - 32px));
+      border-radius: 18px;
+      transform: translate(-50%, -46%) scale(.96);
+      opacity: 0;
+      max-height: min(80vh, 680px);
+      pointer-events: none;
+    }
+    .spot-modal.open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .spot-modal .handle { display: none; }
+    .spot-modal .modal-photo { height: 240px; }
+  }
+  .lodge.no-img { grid-template-columns: 1fr; }
+  @media (min-width: 640px) {
+    .lodge.no-img { grid-template-columns: 1fr; }
+  }
+  .gallery:empty { display: none; margin: 0; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="img/hero-pauls.jpg" alt="大三巴牌坊與石階" />
+    <div class="overlay">
+      <h1>2027 澳門之旅</h1>
+      <p>1/8（五）– 1/11（一）｜兩人四日</p>
+      <span class="credit"><a href="https://commons.wikimedia.org/wiki/File%3AThe_Ruins_of_St._Paul%27s_in_Macau.jpg" target="_blank" rel="noopener">大三巴牌坊</a> · BenjPhoto · CC BY-SA 4.0</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目錄">
+    <a href="#overview">行程概要</a>
+    <a href="#lodging">住宿</a>
+    <a href="#days">每日行程</a>
+    <a href="#meals">餐食安排</a>
+    <a href="#transit">交通</a>
+    <a href="#entry">入境</a>
+    <a href="#notes">注意事項</a>
+    <a href="#pack">天氣與打包</a>
+    <a href="#checklist">出發清單</a>
+    <a href="#credits">圖片來源</a>
+  </nav>
+
+  <section id="overview">
+    <h2>行程概要</h2>
+    <div class="props">
+      <div class="prop"><div class="k">日期</div><div class="v">2027/1/8（五）– 1/11（一）</div></div>
+      <div class="prop"><div class="k">人數</div><div class="v">2 人</div></div>
+      <div class="prop"><div class="k">去程</div><div class="v">星宇航空　1/8　08:45 桃園 → 10:35 澳門</div></div>
+      <div class="prop"><div class="k">回程</div><div class="v">星宇航空　1/11　10:45 澳門 → 12:30 桃園</div></div>
+      <div class="prop"><div class="k">住宿</div><div class="v">澳門藝舍 Hotel S（司打口，3 晚）</div></div>
+      <div class="prop"><div class="k">重點</div><div class="v">1/9（六）19:30 水舞間景觀席</div></div>
+    </div>
+    <p style="margin:14px 0 0;color:var(--muted);font-size:.92rem">
+      時間除另註明外皆為澳門當地時間。每日行程中的景點名稱可點開，查看照片與重點介紹（餐廳不在此列）。參考圖取自 Wikimedia Commons。
+    </p>
+  </section>
+
+  <section id="lodging">
+    <h2>住宿</h2>
+    <div class="lodging">
+      <article class="lodge no-img">
+        <div>
+          <div class="when">1/8 入住 – 1/11 退房　3 晚</div>
+          <h3>澳門藝舍 Hotel S</h3>
+          <div class="note">司打口 14–16 號。入住 15:00、退房 11:00。15 樓天台每天 17:00–20:00 開放給住客看日落，並提供迎賓飲品；下雨或風大時不開放。櫃檯可寄放行李，也可租借與加值澳門通。</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="days">
+    <h2>每日行程</h2>
+    <p class="cap">點選日期查看當日動線；景點按鈕可打開照片與重點介紹（餐廳不在此列）</p>
+    <div class="day-tabs" role="tablist" aria-label="選擇日期" id="dayTabs"></div>
+    <p class="day-meta" id="dayMeta"></p>
+    <div class="gallery" id="dayGallery"></div>
+    <ol class="steps" id="daySteps"></ol>
+    <div class="day-extra" id="dayExtra"></div>
+  </section>
+
+  <section id="meals">
+    <h2>餐食安排</h2>
+    <p class="cap">七餐不重複，料理類型也有錯開。標「建議訂位」的請出發前處理。</p>
+    <div style="overflow-x:auto">
+      <table class="meals">
+        <thead><tr><th>日期</th><th>午餐／早餐</th><th>晚餐</th></tr></thead>
+        <tbody>
+          <tr><td>1/8</td><td>海灣餐廳 Litoral（土生葡菜；可點非洲雞、葡式焗鴨飯）</td><td>陳光記燒味飯店（南灣店；燒味、咖喱或黑椒燒鴨）</td></tr>
+          <tr><td>1/9</td><td>新園茶樓（粵式點心；客滿改大龍鳳茶樓）</td><td>T for Tapas（新濠天地，西班牙小食；備案金映閣）</td></tr>
+          <tr><td>1/10</td><td>誠昌飯店（海鮮、水蟹粥）</td><td>船屋 A Lorcha（葡國菜，建議訂位；可點鹹鱈魚餅、豬肉炒蜆、海鮮飯）</td></tr>
+          <tr><td>1/11</td><td>南屏雅敘（茶餐廳，07:00；可點叉燒蛋三文治、沙翁）</td><td>機上／回台</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:.9rem">
+      下午茶與小吃另計：1/9 義順牛奶公司的雙皮燉奶、牛雜；1/10 官也街的大利來記豬扒包與安德魯葡撻。大型餐廳通常會另加 10% 服務費。
+    </p>
+  </section>
+
+  <section id="transit">
+    <h2>交通</h2>
+    <div class="callout">
+      <strong>白天在半島：公車加步行；跨區或晚上再搭計程車或輕軌。</strong>
+      抵達後可先在飯店櫃檯租澳門通。看水舞間當天下午去路氹，散場再用「澳門電召」叫車回來。
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <h3>公車與澳門通</h3>
+        <p>路線密、班次多。現金一趟 MOP 6，刷澳門通比較便宜，而且公車不找零。飯店櫃檯可租借與加值澳門通。</p>
+      </div>
+      <div class="tip">
+        <h3>步行</h3>
+        <p>半島老城區範圍不大，大三巴、議事亭前地、媽閣廟、十月初五街多半走路可到；很多巷子也只能走。</p>
+      </div>
+      <div class="tip">
+        <h3>輕軌</h3>
+        <p>主要走氹仔與路氹，現已延伸到半島的媽閣站。去新濠天地可先走到媽閣站，再搭輕軌到路氹東，避開塞車。</p>
+      </div>
+      <div class="tip">
+        <h3>計程車與澳門電召</h3>
+        <p>起跳 MOP 21，可走 1.6 公里，之後每 220 公尺加 MOP 2，停等也會跳錶。半島與路氹之間沒有附加費，車資以車計算。尖峰或散場時路邊較難招，用「澳門電召」App 叫藍色特別的士較穩，即時叫車多收 MOP 5。藝舍到新濠天地約 20 分鐘。回程去機場約 20 到 25 分鐘，車資大約 MOP 100 到 140（含機場附加費）。</p>
+      </div>
+      <div class="tip">
+        <h3>酒店免費接駁</h3>
+        <p>路氹大型酒店有從口岸、碼頭出發的免費接駁車，但班次與路線近年縮減不少，不建議當成主要交通方式。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="entry">
+    <h2>入境</h2>
+    <div class="tips">
+      <div class="tip">
+        <h3>免簽與證件</h3>
+        <p>持中華民國護照可免簽入境澳門，最多停留 30 天，不必台胞證。護照效期須超過「預計停留天數加 90 天」。</p>
+      </div>
+      <div class="tip">
+        <h3>入境時可能會問的</h3>
+        <p>請準備好回程機票證明。規定上也寫了要能證明有足夠旅費，實際上很少查。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>注意事項</h2>
+    <div class="callout">
+      <strong>先記這幾件</strong>
+      水舞間入場要帶護照正本與電子票 QR code；15 樓天台遇雨或風大會關閉；澳門插頭是英式三腳、電壓 220V，記得帶轉接頭。
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <h3>水舞間</h3>
+        <p>1/9 19:30 開演，約 90 分鐘、沒有中場休息。請在 18:45 前到新濠天地劇院（1 樓東北側入口，對面是金映閣）。座位是景觀席，由系統安排。入場出示護照與電子票 QR code。</p>
+      </div>
+      <div class="tip">
+        <h3>飯店天台</h3>
+        <p>15 樓天台 17:00–20:00 開放給住客，1 月日落約 18:00。下雨或風大不開放；若 1/8 去不了，可改到 1/10 傍晚。</p>
+      </div>
+      <div class="tip">
+        <h3>休館與維修</h3>
+        <p>鄭家大屋週三休、澳門博物館週一休、松山纜車週一休、龍環葡韻週一休、船屋週二休；此行日期都遇得到開放日，出發前再確認一次。玫瑰堂在旅遊局頁面曾標示暫停開放維修，外觀與前地可看，出發前再查一次。</p>
+      </div>
+      <div class="tip">
+        <h3>賭場</h3>
+        <p>須年滿 21 歲才能進入，入口可能會查證件，請帶護照。場內不能拍照。進去參觀免費，不必下注。新濠天地、威尼斯人、倫敦人裡都有賭場。</p>
+      </div>
+      <div class="tip">
+        <h3>電壓與插頭</h3>
+        <p>澳門電壓 220V，插頭為英式三腳（Type G），需帶轉接頭。電器若不是 100–240V 自動切換，請勿直接使用。</p>
+      </div>
+      <div class="tip">
+        <h3>船屋訂位</h3>
+        <p>1/10 晚餐建議先打電話預訂：+853 2831 3193。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pack">
+    <h2>天氣與打包</h2>
+    <p style="margin-top:0;color:var(--muted);font-size:.95rem">
+      1 月澳門常見約 15–20°C，白天走路會暖、早晚稍涼，帶一件薄外套即可。半島多石仔路與緩坡，鞋子要好走。
+    </p>
+    <div class="pack">
+      <div class="pack-item"><div class="k">薄外套</div><div class="v">針織或輕薄外套，室內外溫差時加穿</div></div>
+      <div class="pack-item"><div class="k">好走的走路鞋</div><div class="v">老城區石仔路與坡道多，穿上飛機即可</div></div>
+      <div class="pack-item"><div class="k">摺疊傘</div><div class="v">冬季偶有細雨；天台遇雨會關閉</div></div>
+      <div class="pack-item"><div class="k">英式轉接頭</div><div class="v">Type G 三腳插頭；電壓 220V</div></div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>出發清單</h2>
+    <p class="cap">依 4 天 3 夜、約 15–20°C 的行程整理。勾選紀錄只存在這台裝置的瀏覽器，不會上傳。</p>
+    <div class="checklist-toolbar">
+      <div class="checklist-meter">
+        <div class="checklist-bar" aria-hidden="true"><span id="checkBarFill"></span></div>
+        <span class="checklist-count" id="checkCount">0 / 0 已勾選</span>
+      </div>
+      <button type="button" class="checklist-reset" id="checkReset">清除勾選</button>
+    </div>
+
+    <div class="check-group">
+      <h3>一、證件和預訂</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="docs-passport"><span class="check-text">護照（效期須超過預計停留天數加 90 天）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-tickets"><span class="check-text">機票：去程 1/8 08:45 桃園出發，回程 1/11 10:45 澳門出發（星宇航空）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-hotels"><span class="check-text">訂房確認：澳門藝舍 Hotel S（1/8 入住、1/11 退房）</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-show"><span class="check-text">水舞間電子票 QR code（1/9 19:30 景觀席），並先截圖備份</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-insurance"><span class="check-text">旅遊保險</span></label></li>
+        <li><label><input type="checkbox" data-check="docs-dinner"><span class="check-text">出發前預訂船屋晚餐（1/10 18:30）<span class="check-note">電話 +853 2831 3193</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>二、錢和網路</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="money-cash"><span class="check-text">澳門幣或港幣現金<span class="check-note">港幣在澳門通行；公車收現金不找零</span></span></label></li>
+        <li><label><input type="checkbox" data-check="money-card"><span class="check-text">信用卡</span></label></li>
+        <li><label><input type="checkbox" data-check="money-sim"><span class="check-text">網卡、eSIM 或 Wi-Fi 分享器</span></label></li>
+        <li><label><input type="checkbox" data-check="money-power"><span class="check-text">行動電源與充電線（行動電源只能放手提行李）</span></label></li>
+        <li><label><input type="checkbox" data-check="money-plug"><span class="check-text">英式三腳（Type G）轉接頭<span class="check-note">澳門為 220V，與台灣插頭不同</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>三、衣服</h3>
+      <p class="cap">天氣約 15–20°C，層次穿搭即可。數量為每人建議。</p>
+      <div class="check-sub">外層與上衣</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-coat"><span class="check-text">薄外套或針織外套 ×1（早晚加穿，白天走路可脫）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-long"><span class="check-text">長袖上衣 ×2～3</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-short"><span class="check-text">短袖或可調層次的上衣 ×1～2</span></label></li>
+      </ul>
+      <div class="check-sub">下身與鞋襪</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="wear-pants"><span class="check-text">長褲 ×2</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-shoes"><span class="check-text">好走的走路鞋 ×1（穿上飛機；石仔路與坡道多）</span></label></li>
+        <li><label><input type="checkbox" data-check="wear-socks"><span class="check-text">襪子、內衣褲、睡衣（4 天 3 夜份量）</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>四、雨具與配件</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="rain-umbrella"><span class="check-text">摺疊傘 ×1</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-camera"><span class="check-text">相機與記憶卡，或確認手機空間足夠</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>五、日常用品</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="daily-meds"><span class="check-text">常備藥：感冒藥、腸胃藥、止痛藥，以及個人用藥</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-personal"><span class="check-text">個人醫療用品／避孕用品<span class="check-note">依保存方式收納，避免放在過熱處；放入手提行李即可</span></span></label></li>
+        <li><label><input type="checkbox" data-check="daily-bottle"><span class="check-text">水壺或保溫瓶（過安檢前要倒空）</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-toiletries"><span class="check-text">牙刷與保養品</span></label></li>
+        <li><label><input type="checkbox" data-check="daily-pass"><span class="check-text">抵達後在飯店櫃檯租澳門通並加值</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>六、每天出門前</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="out-show"><span class="check-text">1/9 約 16:15 出發去路氹，18:45 前到劇院<span class="check-note">電子票 QR code 與護照放在隨身包</span></span></label></li>
+        <li><label><input type="checkbox" data-check="out-roof"><span class="check-text">想上天台時先看天氣；下雨或風大則改日</span></label></li>
+        <li><label><input type="checkbox" data-check="out-airport"><span class="check-text">1/11 回程 10:45 起飛，約 08:10 搭計程車去機場</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>七、出門前的居家檢查</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="home-heater"><span class="check-text">關掉熱水器電源</span></label></li>
+        <li><label><input type="checkbox" data-check="home-induction"><span class="check-text">關掉電磁爐電源，或拔掉插頭</span></label></li>
+        <li><label><input type="checkbox" data-check="home-gas"><span class="check-text">關好瓦斯總開關（若家裡有）</span></label></li>
+        <li><label><input type="checkbox" data-check="home-unplug"><span class="check-text">拔掉不用的電器插頭（電視、電腦、充電器等）</span></label></li>
+        <li><label><input type="checkbox" data-check="home-lights"><span class="check-text">確認冷氣、除濕機、電燈都已關閉</span></label></li>
+        <li><label><input type="checkbox" data-check="home-fridge"><span class="check-text">清掉冰箱裡容易壞的食物、倒垃圾</span></label></li>
+        <li><label><input type="checkbox" data-check="home-lock"><span class="check-text">門窗上鎖，水龍頭關緊</span></label></li>
+      </ul>
+      <div class="check-sub">寵物照顧</div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="pet-feeder"><span class="check-text">自動餵食器：飼料裝滿，定時與份量設好，並確認電池或電源</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-feeder-test"><span class="check-text">試餵一次，確認會出飼料</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-fountain"><span class="check-text">飲水機加水，並確認濾芯</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-cam"><span class="check-text">監視器通電並連上 Wi-Fi，用手機確認看得到畫面</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-angle"><span class="check-text">調整監視器角度，拍得到飼料碗與水碗</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-4g"><span class="check-text">出發前用手機行動網路試看一次畫面</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-litter"><span class="check-text">貓砂清乾淨，並多準備一盆備用</span></label></li>
+        <li><label><input type="checkbox" data-check="pet-key"><span class="check-text">若有人幫忙照看，預先留下備用鑰匙</span></label></li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <h3>八、陽壓呼吸器</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="sleep-carry"><span class="check-text">主機、面罩、管路、電源線與變壓器全部放手提行李，不要托運</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-airline"><span class="check-text">醫療器材通常不計入手提行李件數，出發前向航空公司確認規定</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-letter"><span class="check-text">攜帶醫師診斷書或處方證明（建議英文），安檢時可能會詢問</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-security"><span class="check-text">安檢時主機可能需單獨過 X 光；先把水箱的水倒乾</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-voltage"><span class="check-text">確認變壓器標示 100–240V<span class="check-note">澳門為 220V，插頭為英式三腳 Type G，需轉接頭</span></span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-extension"><span class="check-text">帶一條延長線與 Type G 轉接頭<span class="check-note">飯店床邊未必有插座</span></span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-water"><span class="check-text">加濕器用水可到當地購買蒸餾水或精製水</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-spares"><span class="check-text">備用濾網與面罩墊片</span></label></li>
+        <li><label><input type="checkbox" data-check="sleep-case"><span class="check-text">收納包或防撞包，保護主機</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="credits" class="credits">
+    <h2>圖片來源</h2>
+    <p class="cap">以下照片取自 Wikimedia Commons，依授權標示作者與授權條款。點連結可查看原圖頁面。</p>
+    <ul id="creditsList"></ul>
+  </section>
+
+  <footer>僅供旅伴參考 · 行程內容可能微調</footer>
+</div>
+
+<button class="topbtn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到頂部</button>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="spot-modal" id="spotModal" role="dialog" aria-modal="true" aria-labelledby="spotModalTitle" hidden>
+  <div class="handle" aria-hidden="true"></div>
+  <div class="modal-head">
+    <h3 id="spotModalTitle"></h3>
+    <button type="button" class="close-btn" id="spotModalClose" aria-label="關閉">×</button>
+  </div>
+  <div class="modal-body" id="spotModalBody"></div>
+</div>
+
+<script>
+const spots = {
+  ama: {
+    name: "媽閣廟",
+    ticket: "參觀免費；8:00–18:00",
+    points: [
+      "澳門最古老的媽祖廟之一，澳門的葡文名稱 Macau 據說就來自「媽閣」。",
+      "由石殿、弘仁殿等組成，依山而建，庭院與石刻值得慢慢看。",
+      "開放約 8:00–18:00，參觀免費。",
+      "就在半島西端，午餐後從海灣餐廳走路可到。"
+    ],
+    photo: { src: "img/day-0108-ama.jpg", alt: "媽閣廟弘仁殿", credit: "Diego Delso · CC BY-SA 3.0", commons: "https://commons.wikimedia.org/wiki/File%3ATemplo_de_A-M%C3%A1%2C_Macao%2C_2013-08-08%2C_DD_03.jpg" }
+  },
+  lilau: {
+    name: "亞婆井前地",
+    ticket: "散步免費",
+    points: [
+      "老城區裡一處綠蔭小廣場，附近是典型的中葡混合民居。",
+      "從媽閣廟走到鄭家大屋的路上會經過，適合歇腳。",
+      "周圍巷弄好拍，不必久留。"
+    ],
+    photo: { src: "img/day-0108-lilau.jpg", alt: "亞婆井前地一帶的舊民居", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ALargo_do_Lilau%2C_2023_(06).jpg" }
+  },
+  mandarin: {
+    name: "鄭家大屋",
+    ticket: "通常免費參觀；10:00–18:00，週三休館",
+    points: [
+      "晚清富商鄭觀應家族的宅第，是澳門重要的中式民居建築。",
+      "開放約 10:00–18:00，週三休館。1/8 是星期五，當天有開。",
+      "範圍不小，下午不必全部走完，走走主要廳堂與庭院即可。"
+    ],
+    photo: { src: "img/day-0108-mandarin.jpg", alt: "鄭家大屋", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AMandarin%27s_House%2C_2023_(06).jpg" }
+  },
+  namvan: {
+    name: "南灣",
+    ticket: "散步免費",
+    points: [
+      "半島南岸的湖岸與林蔭道，晚上燈光柔和，適合飯後散步。",
+      "陳光記燒味南灣店就在這一帶，吃完可以沿湖走走。",
+      "不必排太久，走一段感受夜景即可。"
+    ],
+    photo: { src: "img/spot-namvan.jpg", alt: "南灣湖夜景", credit: "Kabacchi · CC BY 2.0", commons: "https://commons.wikimedia.org/wiki/File%3ANam_Van_Lake_-_Macau.jpg" }
+  },
+  senado: {
+    name: "議事亭前地",
+    ticket: "散步免費",
+    points: [
+      "澳門最有代表性的廣場，波浪紋石仔路與葡式建築是經典畫面。",
+      "周圍有戀愛巷、仁慈堂、郵局等，適合當成歷史城區的起點。",
+      "人潮較多，早一點到會比較好走。"
+    ],
+    photo: { src: "img/day-0109-senado.jpg", alt: "議事亭前地", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ALargo_do_Senado%2C_2023_(02).jpg" }
+  },
+  dominic: {
+    name: "玫瑰堂",
+    ticket: "外觀與前地可看；室內是否開放請出發前再確認",
+    points: [
+      "黃色外牆的巴洛克教堂，位於板樟堂前地，從議事亭前地走過來很快。",
+      "旅遊局頁面曾標示暫停開放維修，外觀與前面的廣場都能看。",
+      "出發前再確認一次是否已重新開放內部。"
+    ],
+    photo: { src: "img/spot-dominic.jpg", alt: "玫瑰堂外觀", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AExterior_of_Igreja_de_S%C3%A3o_Domingos_(Macau)%2C_2023_(02).jpg" }
+  },
+  pauls: {
+    name: "大三巴牌坊",
+    ticket: "參觀免費",
+    points: [
+      "聖保祿教堂遺址，是澳門最著名的地標。",
+      "石階與牌坊本身可自由參觀。人多時，走兩側或稍等一下比較好拍照。",
+      "牌坊後方可接大砲台，不必繞遠路。"
+    ],
+    photo: { src: "img/hero-pauls.jpg", alt: "大三巴牌坊", credit: "BenjPhoto · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AThe_Ruins_of_St._Paul%27s_in_Macau.jpg" }
+  },
+  monte: {
+    name: "大砲台／澳門博物館",
+    ticket: "砲台園區多可散步；博物館 10:00–18:00，週一休館",
+    points: [
+      "大三巴後方的山丘砲台，可俯瞰歷史城區。",
+      "澳門博物館在砲台範圍內，開放約 10:00–18:00，週一休館。1/9 是星期六，當天有開。",
+      "門票與最新開放資訊以現場或官網為準，時間不夠也可以只走砲台園區與觀景台。"
+    ],
+    photo: { src: "img/day-0109-monte.jpg", alt: "大砲台", credit: "Diego Delso · CC BY-SA 3.0", commons: "https://commons.wikimedia.org/wiki/File%3AFortaleza_del_Monte%2C_Macao%2C_2013-08-08%2C_DD_01.jpg" }
+  },
+  cinco: {
+    name: "十月初五街與內港",
+    ticket: "逛街免費",
+    points: [
+      "靠近內港的老街，適合買杏仁餅等伴手禮，路上也有茶樓與小吃。",
+      "新園茶樓、南屏雅敘都在這條街一帶。",
+      "可轉往新馬路吃義順的雙皮燉奶；遇到牛雜攤也可以買一點。",
+      "下午要預留時間，約 16:15 出發去路氹。"
+    ]
+  },
+  hodw: {
+    name: "水舞間",
+    ticket: "景觀席；約 90 分鐘，沒有中場休息",
+    points: [
+      "新濠天地的大型水上匯演，劇場座位繞著中央水池向上排列。",
+      "景觀席從高處看全景，水池變化、高空跳水與空中特技都看得清楚。",
+      "1/9 19:30 開演，請在 18:45 前到劇院。入口在新濠天地 1 樓東北側，對面是金映閣。",
+      "入場請帶護照正本與電子票 QR code。散場約 21:15，用「澳門電召」App 叫車回飯店較穩。"
+    ],
+    photo: { src: "img/day-0109-hodw.jpg", alt: "水舞間劇場與中央水池", credit: "Wing1990hk · CC BY 3.0", commons: "https://commons.wikimedia.org/wiki/File%3AHouse_of_Dancing_Water_Theatre_201301.jpg" }
+  },
+  guia: {
+    name: "東望洋炮台",
+    ticket: "園區 9:00–18:00；登塔規定以現場為準",
+    points: [
+      "半島最高處，有燈塔、Chapel 與炮台遺址，可看城市與海域。",
+      "開放約 9:00–18:00。這天是選配行程，不想爬山可直接去氹仔。",
+      "可從二龍喉公園搭松山纜車上去。"
+    ],
+    photo: { src: "img/day-0110-guia.jpg", alt: "東望洋燈塔與小堂", credit: "LN9267 · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ACapela_de_Nossa_Senhora_da_Guia_and_Macau_Guia_Lighthouse_22-02-2023(1).jpg" }
+  },
+  cablecar: {
+    name: "松山纜車",
+    ticket: "來回約 MOP 3；約 8:00–18:00，週一停駛",
+    points: [
+      "從二龍喉公園接到東望洋山，是上山最輕鬆的方式。",
+      "約 8:00–18:00 行駛，週一停駛。1/10 是星期日，當天有開。",
+      "來回約 MOP 3，班次與是否因風暫停以現場為準。"
+    ],
+    photo: { src: "img/spot-cablecar.jpg", alt: "松山纜車", credit: "LN9267 · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AGuia_Cable_Car_No.2_13-09-2023.jpg" }
+  },
+  cunha: {
+    name: "官也街",
+    ticket: "逛街免費",
+    points: [
+      "氹仔舊城區的小吃與伴手禮街，豬扒包、蛋撻、杏仁餅都集中在這附近。",
+      "午餐在誠昌之後，可接著吃大利來記豬扒包、安德魯葡撻。",
+      "人多時不必每家都排，選一兩樣就好。"
+    ],
+    photo: { src: "img/day-0110-cunha.jpg", alt: "官也街", credit: "Abasaa · Public domain", commons: "https://commons.wikimedia.org/wiki/File%3ARua_do_Cunha_(Macau)_01.JPG" }
+  },
+  taipahouses: {
+    name: "龍環葡韻",
+    ticket: "參觀免費；10:00–19:00，週一休館",
+    points: [
+      "一排湖岸葡式房屋，現為展示廳，是氹仔最經典的拍照點之一。",
+      "開放約 10:00–19:00，週一休館，所以排在星期日。",
+      "參觀免費，不必久留，走一圈看外觀與湖景即可。"
+    ],
+    photo: { src: "img/day-0110-taipa.jpg", alt: "龍環葡韻住宅式博物館", credit: "SH6188 · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ATaipa_Houses%E2%80%93Museum_2.jpg" }
+  },
+  venetian: {
+    name: "威尼斯人／倫敦人",
+    ticket: "逛街免費；賭場須年滿 21 歲",
+    points: [
+      "路氹的大型度假村，適合下午逛街、看室內運河或建築。",
+      "威尼斯人、倫敦人（以及附近的巴黎人）裡都有賭場；須年滿 21 歲，入場可能查護照，場內不能拍照。",
+      "逛街不必全部走完，選一兩個區域即可，傍晚還要回半島吃船屋。"
+    ],
+    photo: { src: "img/spot-venetian.jpg", alt: "澳門威尼斯人", credit: "J. Patrick Fischer · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AThe_Venetian_Macao_2015.JPG" }
+  }
+};
+
+const dayMeta = {
+  "0108": { title: "抵達・半島西區", stay: "澳門藝舍 Hotel S" },
+  "0109": { title: "歷史城區・水舞間", stay: "澳門藝舍 Hotel S" },
+  "0110": { title: "氹仔・路氹", stay: "澳門藝舍 Hotel S" },
+  "0111": { title: "回程", stay: "當日退房" }
+};
+
+const daySteps = {
+  "0108": [
+    { t: "08:45 桃園起飛", d: "星宇航空，10:35 抵達澳門機場" },
+    { t: "搭計程車到飯店", d: "約 20 到 25 分鐘，11:30 左右可到" },
+    { t: "11:30 寄放行李、租澳門通", d: "澳門藝舍櫃檯可租借與加值澳門通；正式入住 15:00" },
+    { t: "12:00 午餐：海灣餐廳 Litoral", d: "土生葡菜，河邊新街 261A，午市 12:00–15:00、晚市 17:30–22:30。可點非洲雞、葡式焗鴨飯。從飯店走路約 5 到 8 分鐘。", href: "http://www.restaurantelitoralmacau.com", linkLabel: "餐廳網站" },
+    { t: "下午走媽閣廟一帶", d: "媽閣廟（8:00–18:00）→ 亞婆井前地 → 鄭家大屋（10:00–18:00，週三休；當天有開）。不必全部走完。", spots: ["ama", "lilau", "mandarin"] },
+    { t: "15:00 後回飯店入住", d: "休息一下，再準備上天台" },
+    { t: "17:30 15 樓天台看日落", d: "天台 17:00–20:00 開放給住客；1 月日落約 18:00。下雨或風大不開放。" },
+    { t: "19:00 晚餐：陳光記燒味（南灣店）", d: "燒味、咖喱或黑椒燒鴨，羅保博士街 19 號。吃完可散步看南灣夜景。", href: "https://www.macauchenguangji.com/about.html", linkLabel: "餐廳網站", spots: ["namvan"] }
+  ],
+  "0109": [
+    { t: "上午走歷史城區", d: "議事亭前地 → 玫瑰堂（維修中則看外觀與前地）→ 大三巴 → 大砲台／澳門博物館（10:00–18:00，週一休；當天有開）。", spots: ["senado", "dominic", "pauls", "monte"] },
+    { t: "12:30 午餐：新園茶樓", d: "粵式點心，十月初五日街 11–13 號，約 5:00–15:00。客滿可改同一條街的大龍鳳茶樓。", href: "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%9C%92%E8%8C%B6%E6%A8%93+%E5%8D%81%E6%9C%88%E5%88%9D%E4%BA%94%E6%97%A5%E8%A1%97+%E6%BE%B3%E9%96%80", linkLabel: "Google 地圖" },
+    { t: "下午逛十月初五街與內港", d: "可買杏仁餅；到新馬路 381 號義順牛奶公司吃雙皮燉奶，路上遇到牛雜攤也可以買一點。黃枝記可順路。約 16:15 要出發去路氹。", href: "https://www.google.com/maps/search/?api=1&query=%E7%BE%A9%E9%A0%86%E7%89%9B%E5%A5%B6%E5%85%AC%E5%8F%B8+%E6%96%B0%E9%A6%AC%E8%B7%AF381%E8%99%9F+%E6%BE%B3%E9%96%80", linkLabel: "義順地圖", spots: ["cinco"] },
+    { t: "16:15 前往路氹", d: "走路到媽閣站搭輕軌至路氹東，或搭計程車約 20 分鐘。" },
+    { t: "17:00 晚餐：T for Tapas", d: "新濠天地內的西班牙小食，吃完走去劇院很快。備案為金映閣。", href: "https://www.cityofdreamsmacau.com/tc/dining/t-tapas", linkLabel: "餐廳頁面" },
+    { t: "18:45 到劇院，19:30 看水舞間", d: "景觀席，約 90 分鐘、沒有中場休息。入口在 1 樓東北側，對面是金映閣。請帶護照與電子票 QR code。約 21:15 散場，用「澳門電召」App 叫車回飯店。", spots: ["hodw"] }
+  ],
+  "0110": [
+    { t: "早上（選配）：東望洋炮台", d: "開放 9:00–18:00。可從二龍喉公園搭松山纜車上去（約 8:00–18:00，週一停駛；來回約 MOP 3）。不想爬山就直接去氹仔。", spots: ["guia", "cablecar"] },
+    { t: "搭公車或輕軌到氹仔", d: "午餐前抵達官也街一帶即可" },
+    { t: "12:00 午餐：誠昌飯店", d: "海鮮、水蟹粥，官也街 28–30 號，約 12:00–23:30。", href: "https://sengcheong.mo/address/", linkLabel: "餐廳網站" },
+    { t: "下午逛官也街與龍環葡韻", d: "可吃大利來記豬扒包、安德魯葡撻（官也街 9 號）。龍環葡韻 10:00–19:00、週一休、免費參觀，所以排在這天。有空再去威尼斯人、倫敦人逛逛。", href: "https://lordstow.com/zh-hant/macau-outlets/", linkLabel: "安德魯門市", spots: ["cunha", "taipahouses", "venetian"] },
+    { t: "18:30 晚餐：船屋 A Lorcha", d: "葡國菜，河邊新街 289 號 A，12:30–15:00、18:30–22:30，週二休。就在飯店附近，建議先打電話訂位 +853 2831 3193。可點鹹鱈魚餅、豬肉炒蜆、海鮮飯。", href: "https://alorcha.com/ch/home/", linkLabel: "餐廳網站" }
+  ],
+  "0111": [
+    { t: "07:00 早餐：南屏雅敘", d: "茶餐廳，十月初五日街 85–85A 號，6:30 開門。從飯店走路約 5 到 8 分鐘。可點叉燒蛋三文治、沙翁。", href: "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E5%B1%8F%E9%9B%85%E6%95%98+%E5%8D%81%E6%9C%88%E5%88%9D%E4%BA%94%E6%97%A5%E8%A1%9785%E8%99%9F+%E6%BE%B3%E9%96%80", linkLabel: "Google 地圖" },
+    { t: "07:50 回飯店拿行李、退房", d: "正式退房時間是 11:00，因早班機需提前離開" },
+    { t: "08:10 搭計程車去機場", d: "車程約 20 到 25 分鐘，車資大約 MOP 100 到 140（含機場附加費）。約 08:30 抵達，離 10:45 起飛仍有約兩小時。" },
+    { t: "10:45 澳門起飛", d: "星宇航空，12:30 抵達桃園" }
+  ]
+};
+
+const dayPhotos = {
+  "0108": [
+    { src: "img/day-0108-ama.jpg", alt: "媽閣廟", label: "媽閣廟", credit: "Diego Delso · CC BY-SA 3.0", commons: "https://commons.wikimedia.org/wiki/File%3ATemplo_de_A-M%C3%A1%2C_Macao%2C_2013-08-08%2C_DD_03.jpg" },
+    { src: "img/day-0108-lilau.jpg", alt: "亞婆井前地一帶", label: "亞婆井前地一帶", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ALargo_do_Lilau%2C_2023_(06).jpg" },
+    { src: "img/day-0108-mandarin.jpg", alt: "鄭家大屋", label: "鄭家大屋", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3AMandarin%27s_House%2C_2023_(06).jpg" }
+  ],
+  "0109": [
+    { src: "img/day-0109-senado.jpg", alt: "議事亭前地", label: "議事亭前地", credit: "Bahnfrend · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ALargo_do_Senado%2C_2023_(02).jpg" },
+    { src: "img/day-0109-monte.jpg", alt: "大砲台", label: "大砲台", credit: "Diego Delso · CC BY-SA 3.0", commons: "https://commons.wikimedia.org/wiki/File%3AFortaleza_del_Monte%2C_Macao%2C_2013-08-08%2C_DD_01.jpg" },
+    { src: "img/day-0109-hodw.jpg", alt: "水舞間劇場", label: "水舞間劇場", credit: "Wing1990hk · CC BY 3.0", commons: "https://commons.wikimedia.org/wiki/File%3AHouse_of_Dancing_Water_Theatre_201301.jpg" }
+  ],
+  "0110": [
+    { src: "img/day-0110-guia.jpg", alt: "東望洋燈塔", label: "東望洋炮台", credit: "LN9267 · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ACapela_de_Nossa_Senhora_da_Guia_and_Macau_Guia_Lighthouse_22-02-2023(1).jpg" },
+    { src: "img/day-0110-cunha.jpg", alt: "官也街", label: "官也街", credit: "Abasaa · Public domain", commons: "https://commons.wikimedia.org/wiki/File%3ARua_do_Cunha_(Macau)_01.JPG" },
+    { src: "img/day-0110-taipa.jpg", alt: "龍環葡韻", label: "龍環葡韻", credit: "SH6188 · CC BY-SA 4.0", commons: "https://commons.wikimedia.org/wiki/File%3ATaipa_Houses%E2%80%93Museum_2.jpg" }
+  ],
+  "0111": []
+};
+
+const order = ["0108","0109","0110","0111"];
+const labels = { "0108":"1/8 五","0109":"1/9 六","0110":"1/10 日","0111":"1/11 一" };
+
+const dayNotes = {
+  "0108": [
+    "海灣餐廳午市開到 15:00，這天早上抵達，12:00 一開門就入座，時間充裕。",
+    "天台若因下雨或風大關閉，可改到 1/10 傍晚再去。"
+  ],
+  "0109": [
+    "下午在半島不要逛太晚，16:15 出發去路氹，晚餐要在開演前吃完。",
+    "散場後新濠天地門口排計程車的人通常很多，先下載「澳門電召」會比較穩。"
+  ],
+  "0110": [
+    "龍環葡韻週一休館，所以排在星期日。船屋週二休，當天有開，但建議先訂位。",
+    "伴手禮這天盡量買齊，隔天早上要趕機場。"
+  ],
+  "0111": [
+    "回程 10:45 起飛，早上只排早餐、不排景點。想多睡一點也可以改在機場吃早餐。"
+  ]
+};
+
+const dayBackups = {};
+
+const staticCredits = [
+  { href: "https://commons.wikimedia.org/wiki/File%3AThe_Ruins_of_St._Paul%27s_in_Macau.jpg", label: "大三巴牌坊", credit: "BenjPhoto · CC BY-SA 4.0" }
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderCredits() {
+  const seen = new Set();
+  const items = [];
+  staticCredits.forEach(c => {
+    if (seen.has(c.href)) return;
+    seen.add(c.href);
+    items.push(c);
+  });
+  Object.values(spots).forEach(sp => {
+    if (!sp.photo) return;
+    if (seen.has(sp.photo.commons)) return;
+    seen.add(sp.photo.commons);
+    items.push({ href: sp.photo.commons, label: sp.name, credit: sp.photo.credit });
+  });
+  document.getElementById("creditsList").innerHTML = items.map(c =>
+    `<li><a href="${c.href}" target="_blank" rel="noopener">${esc(c.label)}</a> — ${esc(c.credit)}</li>`
+  ).join("");
+}
+
+function render(day) {
+  const meta = dayMeta[day];
+  document.getElementById("dayMeta").textContent = meta.title + "　｜　住宿：" + meta.stay;
+  const gal = document.getElementById("dayGallery");
+  gal.innerHTML = (dayPhotos[day] || []).map(p =>
+    `<figure>
+      <img src="${p.src}" alt="${esc(p.alt)}" loading="lazy" />
+      <figcaption>${esc(p.label)}<br><a href="${p.commons}" target="_blank" rel="noopener">${esc(p.credit)}</a></figcaption>
+    </figure>`
+  ).join("");
+  const ol = document.getElementById("daySteps");
+  ol.innerHTML = daySteps[day].map(s => stepItem(s)).join("");
+  const extra = document.getElementById("dayExtra");
+  const notes = dayNotes[day] || [];
+  const notesHtml = notes.length
+    ? `<div class="day-notes">${notes.map(n => `<p>${esc(n)}</p>`).join("")}</div>`
+    : "";
+  const bk = dayBackups[day];
+  extra.innerHTML = notesHtml + (bk ? renderBackup(bk) : "");
+  document.querySelectorAll("#dayTabs button").forEach(b => {
+    b.setAttribute("aria-selected", b.dataset.day === day ? "true" : "false");
+  });
+}
+
+function spotButtons(ids) {
+  if (!ids || !ids.length) return "";
+  return `<div class="spot-links">` + ids.map(id => {
+    const sp = spots[id];
+    if (!sp) return "";
+    return `<button type="button" class="spot-btn" data-spot="${id}">${esc(sp.name)}</button>`;
+  }).join("") + `</div>`;
+}
+
+function stepItem(s) {
+  let desc = esc(s.d || "");
+  if (s.href) {
+    const label = esc(s.linkLabel || s.href);
+    desc += ` <a class="step-link" href="${esc(s.href)}" target="_blank" rel="noopener">${label}</a>`;
+  }
+  return `<li><div class="t">${esc(s.t)}</div><div class="d">${desc}</div>${spotButtons(s.spots)}</li>`;
+}
+
+function renderBackup(bk) {
+  const steps = bk.steps.map(s => stepItem(s)).join("");
+  const notes = (bk.notes || []).map(n => `<p>${esc(n)}</p>`).join("");
+  return `<aside class="backup">
+    <h3>${esc(bk.title)}</h3>
+    <p class="cap">${esc(bk.intro)}</p>
+    <p class="backup-flow">${esc(bk.flow)}</p>
+    <ol class="backup-steps">${steps}</ol>
+    <div class="notes">${notes}</div>
+  </aside>`;
+}
+
+const tabs = document.getElementById("dayTabs");
+order.forEach(d => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = labels[d];
+  b.dataset.day = d;
+  b.setAttribute("role", "tab");
+  b.addEventListener("click", () => render(d));
+  tabs.appendChild(b);
+});
+
+const backdrop = document.getElementById("modalBackdrop");
+const modal = document.getElementById("spotModal");
+const modalTitle = document.getElementById("spotModalTitle");
+const modalBody = document.getElementById("spotModalBody");
+const modalClose = document.getElementById("spotModalClose");
+let lastFocus = null;
+
+function openSpot(id) {
+  const sp = spots[id];
+  if (!sp) return;
+  lastFocus = document.activeElement;
+  modalTitle.textContent = sp.name;
+  let photoHtml = sp.photo
+    ? `<img class="modal-photo" src="${sp.photo.src}" alt="${esc(sp.photo.alt)}" />`
+    : `<div class="no-photo">暫無合適授權照片</div>`;
+  let creditHtml = sp.photo
+    ? `<div class="modal-credit">照片：<a href="${sp.photo.commons}" target="_blank" rel="noopener">${esc(sp.photo.credit)}</a></div>`
+    : "";
+  modalBody.innerHTML =
+    photoHtml +
+    `<span class="ticket">${esc(sp.ticket)}</span>` +
+    `<ul>` + sp.points.map(p => `<li>${esc(p)}</li>`).join("") + `</ul>` +
+    creditHtml;
+  backdrop.hidden = false;
+  modal.hidden = false;
+  requestAnimationFrame(() => {
+    backdrop.classList.add("open");
+    modal.classList.add("open");
+  });
+  document.body.classList.add("modal-open");
+  modalClose.focus();
+}
+
+function closeSpot() {
+  backdrop.classList.remove("open");
+  modal.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  setTimeout(() => {
+    if (!modal.classList.contains("open")) {
+      backdrop.hidden = true;
+      modal.hidden = true;
+      modalBody.innerHTML = "";
+    }
+  }, 250);
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+document.getElementById("days").addEventListener("click", e => {
+  const btn = e.target.closest("[data-spot]");
+  if (!btn) return;
+  openSpot(btn.dataset.spot);
+});
+modalClose.addEventListener("click", closeSpot);
+backdrop.addEventListener("click", closeSpot);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeSpot();
+});
+
+renderCredits();
+render("0108");
+
+(function initChecklist() {
+  const KEY = "macau-2027-checklist";
+  const root = document.getElementById("checklist");
+  if (!root) return;
+  const boxes = Array.from(root.querySelectorAll('input[type="checkbox"][data-check]'));
+  const fill = document.getElementById("checkBarFill");
+  const countEl = document.getElementById("checkCount");
+  const reset = document.getElementById("checkReset");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }
+  catch (e) { saved = {}; }
+  boxes.forEach(box => {
+    if (saved[box.dataset.check]) box.checked = true;
+    box.addEventListener("change", persist);
+  });
+  function persist() {
+    const state = {};
+    boxes.forEach(b => { if (b.checked) state[b.dataset.check] = true; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) {}
+    updateProgress();
+  }
+  function updateProgress() {
+    const total = boxes.length;
+    const done = boxes.filter(b => b.checked).length;
+    if (fill) fill.style.width = (total ? (done / total * 100) : 0) + "%";
+    if (countEl) {
+      countEl.textContent = done + " / " + total + " 已勾選";
+      countEl.setAttribute("aria-live", "polite");
+    }
+  }
+  root.querySelectorAll("label a").forEach(a => {
+    a.addEventListener("click", ev => ev.stopPropagation());
+  });
+  if (reset) {
+    reset.addEventListener("click", () => {
+      if (!confirm("確定要清除所有勾選？")) return;
+      boxes.forEach(b => { b.checked = false; });
+      persist();
+    });
+  }
+  updateProgress();
+})();
+</script>
+</body>
+</html>
